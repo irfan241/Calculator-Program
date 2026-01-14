@@ -10,7 +10,7 @@ num1 = float(input("Enter your first number: "))
 num2 = float(input("Enter your second number: "))
 
 # Ask the user to choose an arithmetic operator
-operator = input("choose any one operator: + - x / = ")
+operator = input("choose any one of these operators: + - x / = ")
 
 # Function to add two numbers
 def add(a, b):
