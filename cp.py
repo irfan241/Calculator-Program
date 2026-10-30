@@ -1,39 +1,36 @@
-"""
-Calculator Program
-
-This program takes two numbers and an operator from the user
-and performs basic arithmetic operations using functions.
-"""
-
-# Take two numbers as input from the user
-num1 = float(input("Enter your first number: "))
-num2 = float(input("Enter your second number: "))
-
-# Ask the user to choose an arithmetic operator
-operator = input("choose any one of these operators: + - x / = ")
-
-# Function to add two numbers
 def add(a, b):
     return a + b
-
-# Function to subtract second number from first
-def subtract(a, b):
+def sub(a, b):
     return a - b
-
-# Function to multiply two numbers
 def multiply(a, b):
     return a * b
-
-# Function to divide first number by second
 def divide(a, b):
     return a / b
 
-# Perform calculation based on the selected operator
-if operator == "+":
-    print(add(num1, num2))
-elif operator == "-":
-    print(subtract(num1, num2))
-elif operator == "x":
-    print(multiply(num1, num2))
-else:
-    print(divide(num1, num2))
+operations = {1: add, 2: sub, 3: multiply, 4: divide}
+
+while True:
+    print("\n" + "=" * 30)
+    print("        IS CALCULATOR")
+    print("=" * 30)
+    print("\n")
+    print("  1. Addition        (+)")
+    print("  2. Subtraction     (-)")
+    print("  3. Multiplication  (x)")
+    print("  4. Division        (/)")
+    print("  5. Exit()\n")
+    try:
+        user_choice = int(input("Enter your desired operation (e.g. 2): "))
+        if user_choice == 5:
+            print("Bye bye")
+            break
+        elif 1 <= user_choice <= 4:
+            num1 = float(input("Enter first number (e.g. 5 or 2.5): "))
+            num2 = float(input("Enter second number (e.g. 3 or 1.5): "))
+            print("Result:", operations[user_choice](num1, num2))
+        else:
+            print("Please enter a number between 1 to 5")
+    except ValueError:
+        print("Please enter a valid number")
+    except ZeroDivisionError:
+        print("Can not divide by zero")
